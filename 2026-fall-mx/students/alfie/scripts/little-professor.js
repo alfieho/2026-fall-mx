@@ -1,4 +1,4 @@
-let number1, number2, answer;
+let number1, number2, answer, score;
 let question = 1;
 let attempt = 1;
 const TOTAL_QUESTIONS = 10;
@@ -113,6 +113,47 @@ function playRandomClick() {
 function startGame() {
     hide(sidebar.startForm);
     show(sidebar.nextForm);
+
+    score = 0;
+    sidebar.score.textContent = score;
+    question = 1;
+    hide(sidebar.win);
+
+    nextQuestion();
+}
+
+function nextQuestion() {
+    attempt = 1;
+    sidebar.question.textContent = question;
+    display.guess.textContent = "";
+    hideAllDisplayElements();
+
+    let low = 0;
+    let high = 10;
+    if (difficulty === "medium") {
+        low = 10;
+        high = 50;
+    }
+    if (difficulty === "hard") {
+        low = 20;
+        high = 100;
+    }
+
+    if (math === "add") {
+        number1 = randomInteger(low, high);
+        number2 = randomInteger(low, high);
+        answer = number1 + number2;
+    }
+
+    display.number1.textContent = number1;
+    display.number2.textContent = number2;
+    display.answer.textContent = answer;
+
+    show(display.number1);
+    show(display[math]);
+    show(display.number2);
+    show(display.equal);
+    show(display.guess);
 }
 
 
