@@ -131,7 +131,11 @@ function pressButton(event) {
     } else if (buttonText === "GO") {
         answerQuestion();
     } else {
-        display.guess.textContent = display.guess.textContent + buttonText;
+        if (display.guess.textContent === "0") {
+            display.guess.textContent = buttonText;
+        } else {
+            display.guess.textContent = display.guess.textContent + buttonText;
+        }
     }
 }
 

@@ -75,3 +75,69 @@ button:disabled {
   display: none;
 }
 
+.sidebar button {
+  width: 100%;
+}
+
+
+fieldset {
+  margin-block: 10px;
+  border: 2px solid rgb(134 59 30);
+  border-radius: 10px;
+  padding-block: 0;
+}
+
+
+legend {
+  padding-inline: 10px;
+  color: rgb(105 29 0);
+}
+
+
+label {
+  display: block;
+  margin-block: 15px;
+}
+
+[type="radio"] {
+  appearance: none;
+  margin: 0;
+}
+
+.setting {
+  display: inline-block;
+  border-radius: 50%;
+  height: 1em;
+  width: 1em;
+  text-align: center;
+  vertical-align: text-top;
+  /* line-height: calc(1em - 2px);  */
+}
+
+input:checked + .setting {
+  background-color: rgb(255, 0, 0);
+  color: white;
+}
+
+.setting-off {
+  line-height: 1em;
+  background-color: black;
+  color: white;
+}
+
+
+.setting-on {
+  display: none;
+}
+
+
+input:checked + .setting-off {
+  display: none;
+}
+
+
+input:checked + .setting-off + .setting-on {
+  display: inline-block;
+  translate: -1px 1px;
+}
+
